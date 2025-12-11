@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenido - Portal de Empleos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <h1>Bienvenido</h1>
+      <p class="subtitle">Encuentra tu próximo trabajo</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar empleos, empresas o ubicación...">
+        <button>Buscar</button>
+      </div>
+      <nav class="dashboard-tabs">
+        <button class="tab active">Vacantes</button>
+        <button class="tab" onclick="checkLoginAndRedirect('aplicaciones.html')">Mis aplicaciones</button>
+        <button class="tab" onclick="checkLoginAndRedirect('entrevistas.html')">Entrevistas</button>
+      </nav>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="vacantes-section">
+        <h2>Vacantes recientes</h2>
+        <div class="vacante-card">
+          <div>
+            <h3>Analista de datos</h3>
+            <p>Empresa ABC | Guadalajara</p>
+          </div>
+          <button class="apply-btn" onclick="window.location.href='detalle_vacante.html'">Ver detalles</button>
+        </div>
+
+        <div class="vacante-card">
+          <div>
+            <h3>Desarrollo de software</h3>
+            <p>Empresa DEF | Hidalgo</p>
+          </div>
+          <button class="apply-btn applied">✔ Aplicado</button>
+        </div>
+
+        <div class="vacante-card">
+          <div>
+            <h3>Analista de negocio</h3>
+            <p>Empresa GHI | Monterrey</p>
+          </div>
+          <button class="apply-btn" onclick="window.location.href='detalle_vacante.html'">Ver detalles</button>
+        </div>
+
+        <div class="ver-mas">
+          <button class="more-btn">Más</button>
+        </div>
+      </section>
+
+      <section class="aplicaciones-section">
+        <h2>Aplicaciones en proceso</h2>
+        <div class="aplicacion-card1" onclick="window.location.href='aplicaciones.html'" style="cursor: pointer;">
+          <div class="barra-lateral"></div>
+          <div class="aplicacion-info">
+            <h3>Analista de negocio</h3>
+            <p>Empresa GHI | Monterrey</p>
+          </div>
+          <span class="status status-pending">⏳ En revisión</span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    // Función para verificar login y redireccionar
+    function checkLoginAndRedirect(destination) {
+        const isLoggedIn = localStorage.getItem('isLoggedIn');
+        
+        if (!isLoggedIn) {
+            // Si no está logueado, redirigir a login
+            window.location.href = 'Login.html';
+        } else {
+            // Si está logueado, redirigir a la página solicitada
+            window.location.href = destination;
+        }
+    }
+    const aplicacionCards = document.querySelectorAll('.aplicacion-card');
+    aplicacionCards.forEach(card => {
+        card.onclick = () => checkLoginAndRedirect('aplicaciones.html');
+    });
+  </script>
+</body>
+</html>

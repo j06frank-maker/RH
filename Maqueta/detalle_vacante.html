@@ -1,0 +1,142 @@
+<?php
+// Incluir la configuración de la base de datos y la sesión
+require_once 'config.php';
+
+// 1. OBTENER EL ID DE LA VACANTE
+// Esperamos que la URL se vea así: detalle_vacante.php?id=1
+if (isset($_GET['id']) && is_numeric($_GET['id'])) {
+    $id_vacante = $_GET['id'];
+} else {
+    // Si no hay ID, redirigir al inicio o mostrar un error
+    header("Location: Inicio.html"); // Podrías redirigir al listado de vacantes
+    exit;
+}
+
+// 2. CONSULTAR LA BASE DE DATOS
+$vacante = null;
+$sql = "SELECT titulo, empresa, ubicacion, descripcion, requisitos, salario, tipo_trabajo FROM vacantes WHERE id_vacante = ?";
+$stmt = $mysqli->prepare($sql);
+
+if ($stmt) {
+    $stmt->bind_param("i", $id_vacante); // 'i' significa que el parámetro es un entero
+    $stmt->execute();
+    $result = $stmt->get_result();
+
+    if ($result->num_rows > 0) {
+        $vacante = $result->fetch_assoc();
+    }
+    $stmt->close();
+}
+
+// Verificar si la vacante fue encontrada
+if ($vacante === null) {
+    echo "<h1>Error 404: Vacante no encontrada.</h1>";
+    // Opcional: podrías poner aquí un HTML más bonito de error
+    exit;
+}
+
+// 3. VERIFICAR EL ESTADO DE LA SESIÓN (Login)
+// Usamos la variable de sesión definida en config.php y login_proceso.php
+$usuario_logueado = isset($_SESSION['loggedin']) && $_SESSION['loggedin'] === true;
+
+// 4. PREPARAR DATOS PARA EL HTML
+$titulo = htmlspecialchars($vacante['titulo']);
+$empresa = htmlspecialchars($vacante['empresa']);
+$ubicacion = htmlspecialchars($vacante['ubicacion']);
+// La descripción se muestra tal cual
+$descripcion = nl2br(htmlspecialchars($vacante['descripcion'])); 
+// Los requisitos están guardados como HTML (<ul>)
+$requisitos = $vacante['requisitos']; 
+$salario = htmlspecialchars($vacante['salario']);
+$tipo_trabajo = htmlspecialchars($vacante['tipo_trabajo']);
+
+// Nota: Los beneficios se mantienen estáticos en este ejemplo, pero en un sistema real también vendrían de la DB.
+$beneficios_estaticos = '
+    <ul>
+        <li>Trabajo ' . $tipo_trabajo . '.</li>
+        <li>Salario: ' . ($salario ? $salario : 'A discutir.') . '</li>
+        <li>Seguro médico y prestaciones superiores.</li>
+        <li>Bonos por desempeño.</li>
+    </ul>
+';
+?>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- El título de la página será el de la vacante -->
+    <title>Detalle de Vacante - <?php echo $titulo; ?></title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+    <div class="detalle-container">
+        <header class="detalle-header">
+            <!-- Título dinámico -->
+            <h1><?php echo $titulo; ?></h1>
+            <!-- Empresa y ubicación dinámicos -->
+            <p class="empresa"><?php echo $empresa; ?> | <?php echo $ubicacion; ?></p>
+        </header>
+
+        <section class="detalle-info">
+            <h2>Descripción del puesto</h2>
+            <!-- Descripción dinámica -->
+            <p><?php echo $descripcion; ?></p>
+
+            <h2>Requisitos</h2>
+            <!-- Requisitos dinámicos (asumiendo que vienen de la DB como HTML o texto formateado) -->
+            <?php echo $requisitos; ?>
+
+            <h2>Detalles y Beneficios</h2>
+            <!-- Beneficios dinámicos y estáticos combinados -->
+            <?php echo $beneficios_estaticos; ?>
+        </section>
+
+        <section class="postulacion-section">
+            <h2>¿Te interesa esta vacante?</h2>
+
+            <?php if ($usuario_logueado): ?>
+                <!-- Caso 2: Usuario logueado -->
+                <div id="logueado" class="postulacion-estado">
+                    <!-- El botón podría enviar el ID de la vacante al script de postulación -->
+                    <button class="btn-principal" onclick="mostrarModal()">Postularme</button>
+                </div>
+            <?php else: ?>
+                <!-- Caso 1: Usuario NO logueado -->
+                <div id="no-logueado" class="postulacion-estado">
+                    <p>Para postularte, inicia sesión.</p>
+                    <div class="acciones-postulacion">
+                        <button class="btn-principal" onclick="window.location.href='login.html'">Iniciar sesión</button>
+                    </div>
+                </div>
+            <?php endif; ?>
+
+            <!-- Modal de confirmación -->
+            <div id="modal-confirmacion" class="modal" style="display:none;">
+                <div class="modal-contenido">
+                    <p class="p">Tu postulación ha sido enviada correctamente.</p>
+                    <button class="btn-principal" onclick="cerrarModal()">Aceptar</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // La lógica de login ahora se maneja en PHP.
+        // Solo necesitamos las funciones del modal.
+
+        function mostrarModal() {
+            // Aquí, en un sistema real, harías una solicitud AJAX a 'postular.php?id=X'
+            // Si la respuesta es exitosa, muestras el modal.
+            document.getElementById("modal-confirmacion").style.display = "flex";
+        }
+
+        function cerrarModal() {
+            document.getElementById("modal-confirmacion").style.display = "none";
+            // Opcional: Redirigir al dashboard después de postular
+            // window.location.href = 'Inicio.html'; 
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mis Aplicaciones - Portal de Empleos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <div class="dashboard-container">
+    <header class="dashboard-header">
+      <h1>Bienvenido</h1>
+      <p class="subtitle">Revisa el estado de tus aplicaciones</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar entre tus aplicaciones...">
+        <button>Buscar</button>
+      </div>
+      <nav class="dashboard-tabs">
+        <button class="tab" onclick="window.location.href='inicio.php'">Vacantes</button>
+        <button class="tab active">Mis Aplicaciones</button>
+        <button class="tab" onclick="window.location.href='entrevistas.html'">Entrevistas</button>
+      </nav>
+    </header>
+
+    <main class="dashboard-main">
+      <section class="aplicaciones-section">
+        <h2>Aplicaciones</h2>
+
+        <div class="aplicaciones-grid">
+
+          <!-- En revisión -->
+          <div class="aplicacion-card revision">
+            <h3>Analista de datos</h3>
+            <p class="empresa">Empresa ABC | Guadalajara</p>
+            <p class="estado-titulo">Estado de aplicación</p>
+            <span class="estado etiqueta-revision">En revisión</span>
+            <div class="barra-progreso"><div class="progreso revision"></div></div>
+            <p class="fecha">Fecha de aplicación: 00/00/0000</p>
+          </div>
+
+          <!-- En proceso -->
+          <div class="aplicacion-card proceso">
+            <h3>Desarrollo de software</h3>
+            <p class="empresa">Empresa DEF | Hidalgo</p>
+            <p class="estado-titulo">Estado de aplicación</p>
+            <span class="estado etiqueta-proceso">En proceso</span>
+            <div class="barra-progreso"><div class="progreso proceso"></div></div>
+            <p class="fecha">Fecha de aplicación: 00/00/0000</p>
+          </div>
+
+          <!-- Aceptado -->
+          <div class="aplicacion-card aceptado">
+            <h3>Business Analyst</h3>
+            <p class="empresa">Empresa GHI | Monterrey</p>
+            <p class="estado-titulo">Estado de aplicación</p>
+            <span class="estado etiqueta-aceptado">Aceptado</span>
+            <div class="barra-progreso"><div class="progreso aceptado"></div></div>
+            <button class="btn-fase" onclick="window.location.href='entrevistas.html'">Siguiente fase</button>
+            <p class="fecha">Fecha de aplicación: 00/00/0000</p>
+          </div>
+
+          <!-- Rechazado -->
+          <div class="aplicacion-card rechazado">
+            <h3>Seguridad</h3>
+            <p class="empresa">Empresa DFG | Sonora</p>
+            <p class="estado-titulo">Estado de aplicación</p>
+            <span class="estado etiqueta-rechazado">Rechazado</span>
+            <div class="barra-progreso"><div class="progreso rechazado"></div></div>
+            <button class="btn-detalles">Detalles</button>
+            <p class="fecha">Fecha de aplicación: 00/00/0000</p>
+          </div>
+
+          <!-- Contratado -->
+          <div class="aplicacion-card contratado">
+            <h3>Auxiliar de Recursos Humanos</h3>
+            <p class="empresa">Empresa QWE | Michoacán</p>
+            <p class="estado-titulo">Estado de aplicación</p>
+            <span class="estado etiqueta-contratado">Contratado</span>
+            <div class="barra-progreso"><div class="progreso contratado"></div></div>
+            <button class="btn-detalles">Detalles de contratación</button>
+            <p class="fecha">Fecha de aplicación: 00/00/0000</p>
+          </div>
+
+        </div>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

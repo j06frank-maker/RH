@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bienvenido - Portal de Empleos</title>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="dashboard-header">
+      <h1>Bienvenido</h1>
+      <p class="subtitle">Encuentra tu próximo trabajo</p>
+      <div class="search-bar">
+        <input type="text" placeholder="Buscar empleos, empresas o ubicación...">
+        <button>Buscar</button>
+      </div>
+      <nav class="dashboard-tabs">
+        <button class="tab" onclick="window.location.href='inicio.php'">Vacantes</button>
+        <button class="tab" onclick="window.location.href='aplicaciones.php'">Mis aplicaciones</button>
+        <button class="tab active">Entrevistas</button>
+      </nav>
+    </header>
+
+  <!-- Contenido principal -->
+  <main class="dashboard-main">
+    <section class="aplicaciones-section">
+    <h2>Entrevistas programadas</h2>
+
+        <div class="aplicaciones-grid">
+          <div class="card">
+            <h3>Business analyst</h3>
+            <div class="info">
+              <p class="empresa">Empresa ABC | Guadalajara</p>
+            </div>
+            <div class="estado-titulo">Estado de aplicación</div>
+            <div class="fecha">Programada el día <strong>04/11/2025 11:00</strong></div>
+            <button class="btn-confirmar mostrar-modal-cambio">Solicitar cambio de fecha</button>
+          </div>
+          <div class="card">
+            <h3>Reclutamiento y selección</h3>
+            <div class="info">
+              <p class="empresa">Empresa ABC | Guadalajara</p>
+            </div>
+            <div class="estado-titulo">Estado de aplicación</div>
+            <div class="fecha">Programada el día <strong>17/11/2025 13:00</strong></div>
+            <button class="btn-confirmar mostrar-modal-cambio">Solicitar cambio de fecha</button>
+          </div>
+        </div>
+
+  <!-- Modal oculto por defecto -->
+  <div class="modal" id="modalCambioFecha" style="display: none;">
+    <div class="modal-content">
+      <button class="close-btn" id="cerrarModalCambioFecha">&times;</button>
+      <h2 class="modal-title">Solicitar cambio de fecha</h2>
+      <form id="formCambioFecha">
+        <div class="form-group">
+          <label class="form-label" for="fecha">Selecciona una fecha disponible:</label>
+          <input type="date" id="fecha" name="fecha" class="form-input" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="hora">Selecciona la hora:</label>
+          <input type="time" id="hora" name="hora" class="form-input" required>
+        </div>
+        <div class="recomendaciones">
+          <h3>Fechas recomendadas:</h3>
+          <div class="opciones-fecha">
+            <button type="button" class="opcion azul" onclick="seleccionarOpcion(this, '2025-04-08', '11:00')">Martes 08 abril – 11:00 – Disponibilidad óptima</button>
+            <button type="button" class="opcion amarilla" onclick="seleccionarOpcion(this, '2025-04-09', '15:00')">Miércoles 09 abril – 15:00 – Confirmar fecha</button>
+            <button type="button" class="opcion verde" onclick="seleccionarOpcion(this, '2025-04-10', '09:00')">Jueves 10 abril – 9:00 – Disponible</button>
+          </div>
+        </div>
+        <button type="submit" class="login-btn">Solicitar cambio</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+      // Mostrar el modal al hacer clic en cualquier botón de cambio
+    document.querySelectorAll('.mostrar-modal-cambio').forEach(btn => {
+      btn.onclick = () => {
+        document.getElementById('modalCambioFecha').style.display = 'flex';
+      };
+    });
+    
+    // Cerrar el modal
+    document.getElementById('cerrarModalCambioFecha').onclick = function() {
+      document.getElementById('modalCambioFecha').style.display = 'none';
+    };
+    
+    // Cerrar el modal al hacer clic fuera del contenido
+    document.getElementById('modalCambioFecha').onclick = function(e) {
+      if (e.target === this) {
+        this.style.display = 'none';
+      }
+    };
+
+      function seleccionarOpcion(btn, fecha, hora) {
+      // Quitar selección previa
+      document.querySelectorAll('.opciones-fecha .opcion').forEach(b => b.classList.remove('seleccionada'));
+      // Marcar la seleccionada
+      btn.classList.add('seleccionada');
+      // Poner la fecha y hora en los inputs
+      document.getElementById('fecha').value = fecha;
+      document.getElementById('hora').value = hora;
+    }
+
+  </script>
+</body>
+</html>
