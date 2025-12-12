@@ -1,0 +1,545 @@
+-- phpMyAdmin SQL Dump
+-- version 5.2.1
+-- https://www.phpmyadmin.net/
+--
+-- Servidor: 127.0.0.1
+-- Tiempo de generación: 09-12-2025 a las 02:02:18
+-- Versión del servidor: 10.4.32-MariaDB
+-- Versión de PHP: 8.2.12
+
+SET SQL_MODE = "NO_AUTO_VALUE_ON_ZERO";
+START TRANSACTION;
+SET time_zone = "+00:00";
+
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!40101 SET NAMES utf8mb4 */;
+
+--
+-- Base de datos: `recursosh`
+--
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `aplicaciones`
+--
+
+CREATE TABLE `aplicaciones` (
+  `id_aplicacion` int(11) NOT NULL,
+  `id_candidato` int(11) NOT NULL,
+  `id_vacante` int(11) NOT NULL,
+  `fecha_aplicacion` date NOT NULL,
+  `status_aplicacion` varchar(50) NOT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `aplicaciones`
+--
+
+INSERT INTO `aplicaciones` (`id_aplicacion`, `id_candidato`, `id_vacante`, `fecha_aplicacion`, `status_aplicacion`) VALUES
+(1, 1, 1, '2025-10-24', 'contratado'),
+(2, 1, 2, '2025-10-29', 'En proceso'),
+(3, 1, 3, '2025-11-03', 'en proceso'),
+(4, 1, 4, '2025-11-08', 'en proceso'),
+(5, 1, 1, '2025-11-13', 'en proceso'),
+(6, 4, 1, '2025-11-17', 'en proceso'),
+(7, 5, 3, '2025-11-17', 'En revisión'),
+(8, 6, 1, '2025-11-18', 'contratado'),
+(9, 6, 3, '2025-11-18', 'Rechazado'),
+(10, 7, 1, '2025-11-18', 'En revisión'),
+(11, 8, 1, '2025-12-03', 'En revisión'),
+(12, 9, 4, '2025-12-03', 'Rechazado');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `candidatos`
+--
+
+CREATE TABLE `candidatos` (
+  `id` int(11) NOT NULL,
+  `nombre` varchar(255) NOT NULL,
+  `email` varchar(255) NOT NULL,
+  `password` varchar(255) NOT NULL,
+  `telefono` varchar(50) DEFAULT NULL,
+  `habilidades_tecnicas` text DEFAULT NULL,
+  `habilidades_blandas` text DEFAULT NULL,
+  `cv_path` varchar(255) NOT NULL,
+  `portfolio_file_path` varchar(255) DEFAULT NULL,
+  `portfolio_url` varchar(255) DEFAULT NULL,
+  `fecha_registro` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `candidatos`
+--
+
+INSERT INTO `candidatos` (`id`, `nombre`, `email`, `password`, `telefono`, `habilidades_tecnicas`, `habilidades_blandas`, `cv_path`, `portfolio_file_path`, `portfolio_url`, `fecha_registro`) VALUES
+(1, 'Francisco', 'holamundo@gmail.com', '$2y$10$x94J0pP0vTYQE.3JBsLDGupVnSIAWlf6oZn4bziAOI0M97xTyO/lC', '+52552123587945', 'Javascript', 'trabajo en equipo', 'uploads/cv_6913d369123bb.pdf', '', '', '2025-11-12 00:23:05'),
+(2, 'Jired', 'Ticst@asdfsd.com', '$2y$10$6tuqyGV4CGWe4346.lBcrext.UyfsqgrEtvMjHxnFPy3ZGrfpsJSy', '+52557845123698', 'Javascript', 'comunicación', 'uploads/cv_6914cde58220a.pdf', '', '', '2025-11-12 18:11:49'),
+(3, 'Angie', 'Angie@gmail.com', '$2y$10$pbQP7qdXCX83RkYSL2wfLu1Mrp.lFv4cmvYe5vfoYCiFVYXKwK.NG', '+5255123456789', 'Javascript', 'trabajo en equipo', 'uploads/cv_6915fb9e1e3a7.pdf', '', '', '2025-11-13 15:39:10'),
+(4, 'Juan ', 'juan@gmail.com', '$2y$10$KPnxAGqPZ/LmCDRJaRymZ.ynnGjUyvi5dARsPcnSwc1x0A6gGCuia', '+521478523698', 'react', 'liderazgo', 'uploads/cv_691b7636c124a.pdf', '', '', '2025-11-17 19:23:34'),
+(5, 'Arturo', 'arturo@gmail.com', '$2y$10$mswHozG/YKl214tgEHVTN.ROCkxqW86YNc4Y5.ismhKCHvgHOI4c6', '+527894561232', 'Python', 'resolución', 'uploads/cv_691ba25aab550.pdf', '', '', '2025-11-17 22:31:54'),
+(6, 'Jorge', 'Jorge@gmail.com', '$2y$10$BZX4UdGGJH.ChhUNYF9lKeRiVUfbAM4l9ilmhP7iXZ/kmKbJc4cK2', '+527895236412', 'Node.js', 'resolución', 'uploads/cv_691c7ab46497c.pdf', '', '', '2025-11-18 13:55:00'),
+(7, 'Montserrat', 'monky@gmail.com', '$2y$10$34gOl.EeOnISFksMCaQjPek6R.JA2stnQBL4Ed1dvh/umVjkV3MGO', '+527412369850', 'SQL', 'SI', 'uploads/cv_691ca5c5a01d6.pdf', '', '', '2025-11-18 16:58:45'),
+(8, 'Alexis', 'alexis@gmail.com', '$2y$10$2Fwsz3jO5.c1HNV2YDjp1ekv2FKj5zUwbua2eGegf1ExIZsZ/60G2', '+525547894263', 'JavaScript, Node.js', 'Comunicación y trabajo en equipo', 'uploads/cv_693079edec42a.pdf', '', '', '2025-12-03 17:57:02'),
+(9, 'Santiago', 'sanati@gmail.com', '$2y$10$SqofeHC1e4ovEAHVVHOMCObTOE4TnsxNwXoyjKPpQB6QTl2nzJHXi', '+525547894263', 'no se nada ', 'no me gusta ser social', 'uploads/cv_69307afab7253.pdf', '', '', '2025-12-03 18:01:30');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `comentarios_validacion`
+--
+
+CREATE TABLE `comentarios_validacion` (
+  `id_comentario` int(11) NOT NULL,
+  `id_aplicacion` int(11) NOT NULL,
+  `autor` varchar(100) NOT NULL DEFAULT 'RRHH',
+  `mensaje` text NOT NULL,
+  `tipo_validacion` enum('proceso','entregable','feedback_cliente') DEFAULT 'proceso',
+  `estado_validacion` enum('pendiente','aprobado','rechazado') DEFAULT 'pendiente',
+  `fecha_limite` date DEFAULT NULL,
+  `fecha` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `comentarios_validacion`
+--
+
+INSERT INTO `comentarios_validacion` (`id_comentario`, `id_aplicacion`, `autor`, `mensaje`, `tipo_validacion`, `estado_validacion`, `fecha_limite`, `fecha`) VALUES
+(1, 2, 'Gerente IT', 'El perfil técnico se ve bien, pero ¿tiene experiencia en AWS?', 'proceso', 'pendiente', NULL, '2025-11-24 17:11:11'),
+(2, 2, 'RRHH', 'Sí, tiene certificación Cloud Practitioner, adjunto en su CV.', 'proceso', 'pendiente', NULL, '2025-11-24 17:11:11'),
+(3, 12, 'Sistema (Agente)', 'Evaluación incompleta o score muy bajo', 'proceso', 'rechazado', '2025-12-05', '2025-12-03 23:05:31'),
+(4, 11, 'Sistema (Agente)', 'Evaluación incompleta o score muy bajo', 'proceso', 'rechazado', '2025-12-05', '2025-12-03 23:05:33'),
+(5, 12, 'Sistema (Agente)', 'Evaluación incompleta o score muy bajo', 'proceso', 'rechazado', '2025-12-05', '2025-12-03 23:05:38'),
+(6, 2, 'Sistema (Agente)', 'Evaluación incompleta o score muy bajo', 'proceso', 'rechazado', '2025-12-05', '2025-12-03 23:08:43');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `entrevistas`
+--
+
+CREATE TABLE `entrevistas` (
+  `id_entrevista` int(11) NOT NULL,
+  `id_aplicacion` int(11) NOT NULL,
+  `fecha_propuesta_1` date NOT NULL,
+  `hora_propuesta_1` time NOT NULL,
+  `fecha_propuesta_2` date DEFAULT NULL,
+  `hora_propuesta_2` time DEFAULT NULL,
+  `fecha_propuesta_3` date DEFAULT NULL,
+  `hora_propuesta_3` time DEFAULT NULL,
+  `fecha_final` date DEFAULT NULL,
+  `hora_final` time DEFAULT NULL,
+  `status_confirmacion` varchar(50) NOT NULL DEFAULT 'Pendiente de confirmación'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `entrevistas`
+--
+
+INSERT INTO `entrevistas` (`id_entrevista`, `id_aplicacion`, `fecha_propuesta_1`, `hora_propuesta_1`, `fecha_propuesta_2`, `hora_propuesta_2`, `fecha_propuesta_3`, `hora_propuesta_3`, `fecha_final`, `hora_final`, `status_confirmacion`) VALUES
+(1, 1, '2025-12-06', '10:00:00', '2025-12-07', '14:00:00', '2025-12-08', '16:00:00', '2025-11-04', '11:00:00', 'Pendiente de confirmación'),
+(2, 2, '2025-11-20', '10:00:00', '2025-11-21', '14:00:00', '2025-11-22', '16:00:00', '2025-11-17', '13:00:00', 'Confirmada'),
+(3, 3, '2025-12-05', '09:00:00', '2025-12-06', '12:00:00', '2025-12-07', '17:00:00', NULL, NULL, 'Pendiente de confirmación'),
+(4, 6, '2026-01-01', '12:41:03', '2026-01-08', '13:41:03', '2026-01-07', '12:41:03', '2026-01-16', '17:41:03', 'Pendiente de confirmación'),
+(5, 7, '2026-01-01', '12:41:03', '2026-01-08', '13:41:03', '2026-01-07', '12:41:03', '2026-01-16', '17:41:03', 'Pendiente de confirmación'),
+(6, 10, '2026-01-01', '12:41:03', '2026-01-08', '13:41:03', '2026-01-07', '12:41:03', '2026-01-16', '17:41:03', 'Pendiente de confirmación');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `evaluaciones`
+--
+
+CREATE TABLE `evaluaciones` (
+  `id_evaluacion` int(11) NOT NULL,
+  `id_aplicacion` int(11) NOT NULL,
+  `score_tecnico` int(3) DEFAULT 0,
+  `score_blando` int(3) DEFAULT 0,
+  `score_global` int(3) GENERATED ALWAYS AS ((`score_tecnico` + `score_blando`) / 2) VIRTUAL,
+  `clasificacion_fit` enum('Alto Fit','Medio Fit','Bajo Fit') DEFAULT NULL,
+  `comentarios_tecnicos` text DEFAULT NULL,
+  `fecha_evaluacion` timestamp NOT NULL DEFAULT current_timestamp()
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `evaluaciones`
+--
+
+INSERT INTO `evaluaciones` (`id_evaluacion`, `id_aplicacion`, `score_tecnico`, `score_blando`, `clasificacion_fit`, `comentarios_tecnicos`, `fecha_evaluacion`) VALUES
+(1, 1, 95, 80, NULL, 'Excelente nivel de JS, le falta un poco de trabajo en equipo.', '2025-11-24 17:11:11');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `feedback_rechazo`
+--
+
+CREATE TABLE `feedback_rechazo` (
+  `id_feedback` int(11) NOT NULL,
+  `id_aplicacion` int(11) DEFAULT NULL,
+  `mensaje_generado` text DEFAULT NULL,
+  `razones_rechazo` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`razones_rechazo`)),
+  `sugerencias_mejora` text DEFAULT NULL,
+  `fecha_envio` timestamp NULL DEFAULT NULL,
+  `estado_envio` enum('pendiente','enviado','fallido') DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `feedback_rechazo`
+--
+
+INSERT INTO `feedback_rechazo` (`id_feedback`, `id_aplicacion`, `mensaje_generado`, `razones_rechazo`, `sugerencias_mejora`, `fecha_envio`, `estado_envio`) VALUES
+(1, 12, 'Hola Santiago,\n\nGracias por tu interés en la posición de Diseñador UX/UI Senior.\n\nDespués de revisar cuidadosamente tu perfil y aplicación, lamentamos informarte que en esta ocasión no podremos avanzar con tu candidatura.\n\nRazones principales:\n- Score bajo\n- No cumple requisitos\n\nAgradecemos el tiempo que invertiste en aplicar y te deseamos éxito en tu búsqueda profesional.\n\nSaludos cordiales,\nEquipo de RRHH', '[\"Score bajo\",\"No cumple requisitos\"]', 'Continúa desarrollando tu experiencia y habilidades', '2025-12-03 18:33:19', 'enviado');
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `log_agentes`
+--
+
+CREATE TABLE `log_agentes` (
+  `id_log` int(11) NOT NULL,
+  `id_aplicacion` int(11) DEFAULT NULL,
+  `agente_nombre` varchar(100) DEFAULT NULL,
+  `estado` enum('pendiente','procesando','completado','error') DEFAULT NULL,
+  `datos_entrada` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`datos_entrada`)),
+  `datos_salida` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`datos_salida`)),
+  `fecha_inicio` timestamp NOT NULL DEFAULT current_timestamp(),
+  `fecha_fin` timestamp NULL DEFAULT NULL,
+  `error_mensaje` text DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `log_agentes`
+--
+
+INSERT INTO `log_agentes` (`id_log`, `id_aplicacion`, `agente_nombre`, `estado`, `datos_entrada`, `datos_salida`, `fecha_inicio`, `fecha_fin`, `error_mensaje`) VALUES
+(1, 11, 'segmentacion', 'procesando', '{\"id_aplicacion\":11}', NULL, '2025-12-03 17:57:10', NULL, NULL),
+(2, 12, 'segmentacion', 'procesando', '{\"id_aplicacion\":12}', NULL, '2025-12-03 18:01:37', NULL, NULL),
+(3, 1, 'calendarizacion', 'completado', '{\"accion\":\"crear\",\"id_aplicacion\":\"1\",\"fecha_base\":\"2025-12-06\"}', '{\"success\":true,\"id_entrevista\":1,\"opciones\":[{\"fecha\":\"2025-12-06\",\"hora\":\"10:00:00\"},{\"fecha\":\"2025-12-07\",\"hora\":\"14:00:00\"},{\"fecha\":\"2025-12-08\",\"hora\":\"16:00:00\"}]}', '2025-12-03 18:30:14', '2025-12-03 18:30:14', NULL),
+(4, 12, 'feedback_rechazo', 'procesando', '{\"id_aplicacion\":\"12\",\"razones\":[\"Score bajo\",\"No cumple requisitos\"]}', NULL, '2025-12-03 18:30:38', NULL, NULL),
+(5, 12, 'feedback_rechazo', 'completado', '{\"id_aplicacion\":\"12\",\"razones\":[\"Score bajo\",\"No cumple requisitos\"]}', '{\"success\":true,\"mensaje\":\"Feedback generado y enviado\",\"email\":\"sanati@gmail.com\"}', '2025-12-03 18:33:18', '2025-12-03 18:33:19', NULL),
+(6, 1, 'calendarizacion', 'completado', '{\"accion\":\"crear\",\"id_aplicacion\":\"1\",\"fecha_base\":\"2025-12-06\"}', '{\"success\":true,\"id_entrevista\":1,\"opciones\":[{\"fecha\":\"2025-12-06\",\"hora\":\"10:00:00\"},{\"fecha\":\"2025-12-07\",\"hora\":\"14:00:00\"},{\"fecha\":\"2025-12-08\",\"hora\":\"16:00:00\"}]}', '2025-12-03 18:36:21', '2025-12-03 18:36:21', NULL),
+(7, 12, 'validacion_proceso', 'procesando', '{\"id_aplicacion\":\"12\"}', NULL, '2025-12-03 23:05:31', NULL, NULL),
+(8, 11, 'validacion_proceso', 'procesando', '{\"id_aplicacion\":\"11\"}', NULL, '2025-12-03 23:05:33', NULL, NULL),
+(9, 12, 'validacion_proceso', 'procesando', '{\"id_aplicacion\":\"12\"}', NULL, '2025-12-03 23:05:38', NULL, NULL),
+(10, 2, 'validacion_proceso', 'procesando', '{\"id_aplicacion\":\"2\"}', NULL, '2025-12-03 23:08:43', NULL, NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `notificaciones_entrevista`
+--
+
+CREATE TABLE `notificaciones_entrevista` (
+  `id_notificacion` int(11) NOT NULL,
+  `id_entrevista` int(11) DEFAULT NULL,
+  `tipo` enum('confirmacion','recordatorio','reprogramacion') DEFAULT NULL,
+  `canal` enum('email','whatsapp','sms') DEFAULT NULL,
+  `destinatario` varchar(255) DEFAULT NULL,
+  `mensaje` text DEFAULT NULL,
+  `estado` enum('pendiente','enviada','fallida') DEFAULT NULL,
+  `fecha_envio` timestamp NULL DEFAULT NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `notificaciones_entrevista`
+--
+
+INSERT INTO `notificaciones_entrevista` (`id_notificacion`, `id_entrevista`, `tipo`, `canal`, `destinatario`, `mensaje`, `estado`, `fecha_envio`) VALUES
+(1, 1, 'confirmacion', 'email', 'holamundo@gmail.com', 'Hola Francisco,\n\nTe hemos programado una entrevista para la vacante: Programador \n\nOpciones disponibles:\n1. 2025-12-06 a las 10:00\n2. 2025-12-07 a las 14:00\n3. 2025-12-08 a las 16:00\n\nPor favor, confirma tu disponibilidad ingresando a tu portal de candidatos.\n\nSaludos,\nEquipo de RRHH', 'pendiente', NULL),
+(2, 1, 'confirmacion', 'email', 'holamundo@gmail.com', 'Hola Francisco,\n\nTe hemos programado una entrevista para la vacante: Programador \n\nOpciones disponibles:\n1. 2025-12-06 a las 10:00\n2. 2025-12-07 a las 14:00\n3. 2025-12-08 a las 16:00\n\nPor favor, confirma tu disponibilidad ingresando a tu portal de candidatos.\n\nSaludos,\nEquipo de RRHH', 'pendiente', NULL);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `onboarding`
+--
+
+CREATE TABLE `onboarding` (
+  `id_onboarding` int(11) NOT NULL,
+  `id_aplicacion` int(11) NOT NULL,
+  `fecha_ingreso` date DEFAULT NULL,
+  `doc_contratacion` enum('Pendiente','En proceso','Completado') DEFAULT 'Pendiente',
+  `config_equipos` enum('Pendiente','En proceso','Completado') DEFAULT 'Pendiente',
+  `induccion` enum('Pendiente','En proceso','Completado') DEFAULT 'Pendiente',
+  `entrenamiento` enum('Pendiente','En proceso','Completado') DEFAULT 'Pendiente',
+  `notificaciones_enviadas` text DEFAULT NULL,
+  `tareas_pendientes` longtext CHARACTER SET utf8mb4 COLLATE utf8mb4_bin DEFAULT NULL CHECK (json_valid(`tareas_pendientes`)),
+  `fecha_limite_ingreso` date DEFAULT NULL,
+  `recordatorios_enviados` int(11) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `onboarding`
+--
+
+INSERT INTO `onboarding` (`id_onboarding`, `id_aplicacion`, `fecha_ingreso`, `doc_contratacion`, `config_equipos`, `induccion`, `entrenamiento`, `notificaciones_enviadas`, `tareas_pendientes`, `fecha_limite_ingreso`, `recordatorios_enviados`) VALUES
+(1, 8, '2025-11-25', 'Completado', 'En proceso', 'Pendiente', 'Pendiente', NULL, NULL, NULL, 0);
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `riesgos_detectados`
+--
+
+CREATE TABLE `riesgos_detectados` (
+  `id_riesgo` int(11) NOT NULL,
+  `id_aplicacion` int(11) DEFAULT NULL,
+  `tipo_riesgo` enum('inconsistencia','gap_temporal','informacion_sospechosa','credenciales_dudosas') DEFAULT NULL,
+  `severidad` enum('baja','media','alta') DEFAULT NULL,
+  `descripcion` text DEFAULT NULL,
+  `evidencia` text DEFAULT NULL,
+  `score_riesgo` int(11) DEFAULT NULL,
+  `fecha_deteccion` timestamp NOT NULL DEFAULT current_timestamp(),
+  `revisado` tinyint(1) DEFAULT 0
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+-- --------------------------------------------------------
+
+--
+-- Estructura de tabla para la tabla `vacantes`
+--
+
+CREATE TABLE `vacantes` (
+  `id_vacante` int(11) NOT NULL,
+  `titulo` varchar(255) NOT NULL,
+  `empresa` varchar(255) NOT NULL,
+  `ubicacion` varchar(255) NOT NULL,
+  `descripcion` text NOT NULL,
+  `requisitos` text NOT NULL,
+  `salario` varchar(100) DEFAULT NULL,
+  `tipo_trabajo` varchar(50) NOT NULL,
+  `fecha_publicacion` date NOT NULL,
+  `estado` varchar(50) NOT NULL DEFAULT 'Abierta'
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_general_ci;
+
+--
+-- Volcado de datos para la tabla `vacantes`
+--
+
+INSERT INTO `vacantes` (`id_vacante`, `titulo`, `empresa`, `ubicacion`, `descripcion`, `requisitos`, `salario`, `tipo_trabajo`, `fecha_publicacion`, `estado`) VALUES
+(1, 'Programador ', 'Empresa ABC', 'Guadalajara', 'Buscamos un Analista de Datos junior con pasión por la extracción de información significativa de grandes volúmenes de datos. Serás clave en la toma de decisiones estratégicas.', 'Experiencia mínima de 1 año en análisis de datos.Dominio de SQL y Excel avanzado.Conocimiento de Power BI o Tableau.\r\nHabilidad para comunicar resultados a equipos no técnicos.', '$18,000 - $25,000 MXN', 'Tiempo Completo', '2025-11-11', 'Abierta'),
+(2, 'Desarrollo de software', 'Empresa DEF', 'Hidalgo', 'Desarrollador Full Stack con enfoque en tecnologías JavaScript (Node.js y React). Participarás en todo el ciclo de vida del desarrollo de nuestras aplicaciones críticas.', '3+ años de experiencia en desarrollo web.\r\nExperiencia sólida con Node.js, Express y bases de datos NoSQL (MongoDB).Conocimiento de AWS o Google Cloud Platform.\r\nCapacidad para trabajar de forma remota.', '$30,000 - $45,000 MXN', 'Remoto', '2025-11-06', 'Abierta'),
+(3, 'Analista de negocio', 'Empresa GHI', 'Monterrey', 'Posición ideal para un profesional con experiencia en la identificación de necesidades de negocio y la traducción de estas en requerimientos técnicos funcionales.', 'Certificación CBAP (deseable).\r\nExperiencia con metodologías Agile/Scrum.\r\nExcelentes habilidades de comunicación y negociación.\r\nInglés avanzado indispensable.', '$22,000 - $32,000 MXN', 'Híbrido', '2025-11-09', 'Abierta'),
+(4, 'Diseñador UX/UI Senior', 'Tecnologías JKL', 'Ciudad de México', 'Liderarás el diseño de la experiencia de usuario de nuestra plataforma principal, asegurando interfaces intuitivas y estéticamente agradables.', '5+ años de experiencia en diseño UX/UI.\r\nDominio de herramientas de diseño (Figma, Sketch, Adobe XD).\r\nPortfolio comprobable con proyectos complejos.\r\nExperiencia realizando pruebas de usabilidad.', '$40,000 - $60,000 MXN', 'Remoto', '2025-11-11', 'Abierta');
+
+--
+-- Índices para tablas volcadas
+--
+
+--
+-- Indices de la tabla `aplicaciones`
+--
+ALTER TABLE `aplicaciones`
+  ADD PRIMARY KEY (`id_aplicacion`),
+  ADD KEY `id_candidato` (`id_candidato`),
+  ADD KEY `id_vacante` (`id_vacante`);
+
+--
+-- Indices de la tabla `candidatos`
+--
+ALTER TABLE `candidatos`
+  ADD PRIMARY KEY (`id`),
+  ADD UNIQUE KEY `email` (`email`);
+
+--
+-- Indices de la tabla `comentarios_validacion`
+--
+ALTER TABLE `comentarios_validacion`
+  ADD PRIMARY KEY (`id_comentario`),
+  ADD KEY `id_aplicacion` (`id_aplicacion`);
+
+--
+-- Indices de la tabla `entrevistas`
+--
+ALTER TABLE `entrevistas`
+  ADD PRIMARY KEY (`id_entrevista`),
+  ADD UNIQUE KEY `id_aplicacion` (`id_aplicacion`);
+
+--
+-- Indices de la tabla `evaluaciones`
+--
+ALTER TABLE `evaluaciones`
+  ADD PRIMARY KEY (`id_evaluacion`),
+  ADD UNIQUE KEY `id_aplicacion` (`id_aplicacion`);
+
+--
+-- Indices de la tabla `feedback_rechazo`
+--
+ALTER TABLE `feedback_rechazo`
+  ADD PRIMARY KEY (`id_feedback`),
+  ADD KEY `id_aplicacion` (`id_aplicacion`);
+
+--
+-- Indices de la tabla `log_agentes`
+--
+ALTER TABLE `log_agentes`
+  ADD PRIMARY KEY (`id_log`),
+  ADD KEY `id_aplicacion` (`id_aplicacion`);
+
+--
+-- Indices de la tabla `notificaciones_entrevista`
+--
+ALTER TABLE `notificaciones_entrevista`
+  ADD PRIMARY KEY (`id_notificacion`),
+  ADD KEY `id_entrevista` (`id_entrevista`);
+
+--
+-- Indices de la tabla `onboarding`
+--
+ALTER TABLE `onboarding`
+  ADD PRIMARY KEY (`id_onboarding`),
+  ADD UNIQUE KEY `id_aplicacion` (`id_aplicacion`);
+
+--
+-- Indices de la tabla `riesgos_detectados`
+--
+ALTER TABLE `riesgos_detectados`
+  ADD PRIMARY KEY (`id_riesgo`),
+  ADD KEY `id_aplicacion` (`id_aplicacion`);
+
+--
+-- Indices de la tabla `vacantes`
+--
+ALTER TABLE `vacantes`
+  ADD PRIMARY KEY (`id_vacante`);
+
+--
+-- AUTO_INCREMENT de las tablas volcadas
+--
+
+--
+-- AUTO_INCREMENT de la tabla `aplicaciones`
+--
+ALTER TABLE `aplicaciones`
+  MODIFY `id_aplicacion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=13;
+
+--
+-- AUTO_INCREMENT de la tabla `candidatos`
+--
+ALTER TABLE `candidatos`
+  MODIFY `id` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=10;
+
+--
+-- AUTO_INCREMENT de la tabla `comentarios_validacion`
+--
+ALTER TABLE `comentarios_validacion`
+  MODIFY `id_comentario` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=7;
+
+--
+-- AUTO_INCREMENT de la tabla `entrevistas`
+--
+ALTER TABLE `entrevistas`
+  MODIFY `id_entrevista` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=9;
+
+--
+-- AUTO_INCREMENT de la tabla `evaluaciones`
+--
+ALTER TABLE `evaluaciones`
+  MODIFY `id_evaluacion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `feedback_rechazo`
+--
+ALTER TABLE `feedback_rechazo`
+  MODIFY `id_feedback` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `log_agentes`
+--
+ALTER TABLE `log_agentes`
+  MODIFY `id_log` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=11;
+
+--
+-- AUTO_INCREMENT de la tabla `notificaciones_entrevista`
+--
+ALTER TABLE `notificaciones_entrevista`
+  MODIFY `id_notificacion` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=3;
+
+--
+-- AUTO_INCREMENT de la tabla `onboarding`
+--
+ALTER TABLE `onboarding`
+  MODIFY `id_onboarding` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=2;
+
+--
+-- AUTO_INCREMENT de la tabla `riesgos_detectados`
+--
+ALTER TABLE `riesgos_detectados`
+  MODIFY `id_riesgo` int(11) NOT NULL AUTO_INCREMENT;
+
+--
+-- AUTO_INCREMENT de la tabla `vacantes`
+--
+ALTER TABLE `vacantes`
+  MODIFY `id_vacante` int(11) NOT NULL AUTO_INCREMENT, AUTO_INCREMENT=5;
+
+--
+-- Restricciones para tablas volcadas
+--
+
+--
+-- Filtros para la tabla `aplicaciones`
+--
+ALTER TABLE `aplicaciones`
+  ADD CONSTRAINT `aplicaciones_ibfk_1` FOREIGN KEY (`id_candidato`) REFERENCES `candidatos` (`id`),
+  ADD CONSTRAINT `aplicaciones_ibfk_2` FOREIGN KEY (`id_vacante`) REFERENCES `vacantes` (`id_vacante`);
+
+--
+-- Filtros para la tabla `comentarios_validacion`
+--
+ALTER TABLE `comentarios_validacion`
+  ADD CONSTRAINT `comentarios_validacion_ibfk_1` FOREIGN KEY (`id_aplicacion`) REFERENCES `aplicaciones` (`id_aplicacion`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `entrevistas`
+--
+ALTER TABLE `entrevistas`
+  ADD CONSTRAINT `entrevistas_ibfk_1` FOREIGN KEY (`id_aplicacion`) REFERENCES `aplicaciones` (`id_aplicacion`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `evaluaciones`
+--
+ALTER TABLE `evaluaciones`
+  ADD CONSTRAINT `evaluaciones_ibfk_1` FOREIGN KEY (`id_aplicacion`) REFERENCES `aplicaciones` (`id_aplicacion`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `feedback_rechazo`
+--
+ALTER TABLE `feedback_rechazo`
+  ADD CONSTRAINT `feedback_rechazo_ibfk_1` FOREIGN KEY (`id_aplicacion`) REFERENCES `aplicaciones` (`id_aplicacion`);
+
+--
+-- Filtros para la tabla `log_agentes`
+--
+ALTER TABLE `log_agentes`
+  ADD CONSTRAINT `log_agentes_ibfk_1` FOREIGN KEY (`id_aplicacion`) REFERENCES `aplicaciones` (`id_aplicacion`);
+
+--
+-- Filtros para la tabla `notificaciones_entrevista`
+--
+ALTER TABLE `notificaciones_entrevista`
+  ADD CONSTRAINT `notificaciones_entrevista_ibfk_1` FOREIGN KEY (`id_entrevista`) REFERENCES `entrevistas` (`id_entrevista`);
+
+--
+-- Filtros para la tabla `onboarding`
+--
+ALTER TABLE `onboarding`
+  ADD CONSTRAINT `onboarding_ibfk_1` FOREIGN KEY (`id_aplicacion`) REFERENCES `aplicaciones` (`id_aplicacion`) ON DELETE CASCADE;
+
+--
+-- Filtros para la tabla `riesgos_detectados`
+--
+ALTER TABLE `riesgos_detectados`
+  ADD CONSTRAINT `riesgos_detectados_ibfk_1` FOREIGN KEY (`id_aplicacion`) REFERENCES `aplicaciones` (`id_aplicacion`);
+COMMIT;
+
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
